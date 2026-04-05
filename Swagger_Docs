@@ -1,0 +1,82 @@
+API Documentation (Swagger)
+
+Once the server is running, open:
+
+http://127.0.0.1:5000/apidocs
+
+Swagger UI allows you to:
+
+View all available APIs
+Send requests
+Test endpoints
+View responses
+
+No frontend is required.
+
+Authentication
+
+Most APIs require JWT authentication.
+
+Step 1 — Register User
+POST /api/auth/signup
+
+Example request:
+
+{
+  "email": "user@gmail.com",
+  "password": "123456"
+}
+Step 2 — Login
+POST /api/auth/login
+
+Example request:
+
+{
+  "email": "user@gmail.com",
+  "password": "123456"
+}
+
+Response:
+
+{
+  "token": "your_jwt_token_here"
+}
+Step 3 — Use Token
+
+For protected APIs, add header:
+
+Authorization: Bearer <token>
+
+Example:
+
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+📡 API Endpoints
+Authentication
+POST /api/auth/signup
+POST /api/auth/login
+
+
+User
+GET /api/user/profile
+Events
+POST /api/events/create
+GET  /api/events/
+GET  /api/events/{event_id}
+Seats
+POST /api/seats/create
+GET  /api/seats/{event_id}
+Reservation
+POST /api/reservations/reserve
+Booking
+POST /api/bookings/confirm
+Wallet
+POST /api/wallet/add_money
+GET  /api/wallet/balance
+Booking History
+GET /api/history/my-bookings
+GET /api/history/wallet-transactions
+Cancellation
+POST /api/cancellations/cancel_booking
+Admin APIs
+GET /api/admin/bookings
+GET /api/admin/transactions
